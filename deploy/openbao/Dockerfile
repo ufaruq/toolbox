@@ -35,7 +35,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build go build -mod=vendor -p=2 -t
     && grep -F 'github.com/go-jose/go-jose/v4' /out/build-info.txt
 
 # Preserve upstream entrypoint, certificates, licenses, directories and UID.
-FROM openbao/openbao:2.7.2@sha256:5046911075e137e154ce49ab051502f4ec7cf367d484ae4a4dce665d9b90561f
+FROM openbao/openbao:2.7.3@sha256:ba4b133eb9586630024e71a617e66f37f29cc3534cdd46a6233e098ceded8dc9
 COPY --from=build --chmod=0755 /out/bao /usr/bin/bao
 COPY --from=build /out/build-info.txt /usr/share/toolbox/openbao-build-info.txt
 USER openbao
