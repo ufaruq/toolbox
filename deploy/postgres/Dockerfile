@@ -1,5 +1,5 @@
 # Disposable PostgreSQL 18 fixture; Compose mounts the versioned data parent.
-FROM postgres:18.6-alpine3.24@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+FROM postgres:18.7-alpine3.24@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
 # The official entrypoint uses gosu only to become postgres. Use Alpine's small
 # C helper instead of shipping gosu's obsolete Go standard library.
 RUN apk add --no-cache su-exec=0.3-r0 \
