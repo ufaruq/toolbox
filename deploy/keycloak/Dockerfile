@@ -1,7 +1,7 @@
 # Keep the upstream distribution and licenses; replace only its runtime and Guava.
 FROM quay.io/keycloak/keycloak:26.8.2@sha256:3879c623248408de29a5303178b5816c77e8dfef3890c361f8c0bbeaa979ba3b AS upstream
 # Keycloak supports Java 25 LTS; short-lived Java 24 is not a supported target.
-FROM eclipse-temurin:25-jre-alpine@sha256:e1898fd6a11fc965a994d8ace186fd3585aeb636cf8f05f47a723fcfee0b0918
+FROM eclipse-temurin:25-jre-alpine@sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89
 
 COPY --from=upstream --chown=1000:0 /opt/keycloak /opt/keycloak
 # Quarkus records this path in its application model. Keep the path, but retain
